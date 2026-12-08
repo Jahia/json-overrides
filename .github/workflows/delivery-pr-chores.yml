@@ -1,0 +1,25 @@
+# DO NOT EDIT
+# This file is managed globally at https://github.com/Jahia/.github
+name: Delivery - PR Chores
+
+# Every type below feeds a chore of the reusable workflow: edited re-lints the title, and
+# labeled serves the label that clears an AI review. An AI review request (review_requested)
+# and reviews themselves are handled by delivery-ai-request.yml, so neither is listened to
+# here: each extra type costs a run of the chores job, and a runner, in every repository.
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - edited
+      - synchronize
+      - labeled
+
+jobs:
+  WF:
+    uses: Jahia/jahia-modules-action/.github/workflows/reusable-delivery-pr-chores.yml@v2
+    permissions:
+      pull-requests: write
+      contents: read
+      id-token: write
+    secrets: inherit
